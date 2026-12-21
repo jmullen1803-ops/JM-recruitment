@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Visit Streamlit App
+      - name: Check Streamlit App
         run: |
-          curl -L --max-time 60 \
-            "https://jmrecruitment.streamlit.app"
+          curl -sS -I --max-time 30 \
+            "https://jmrecruitment.streamlit.app/"
