@@ -14,3 +14,8 @@ jobs:
         run: |
           curl -sS -I --max-time 30 \
             "https://jmrecruitment.streamlit.app/"
+
+      - name: Check Streamlit App 2
+        run: |
+          curl -sS -I --max-time 30 \
+            "https://elgin-recruitment-dashboard.streamlit.app/"
