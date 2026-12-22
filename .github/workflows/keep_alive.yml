@@ -5,47 +5,20 @@ on:
     - cron: '17 */6 * * *'
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: write
 
 jobs:
   keep-alive:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
 
     steps:
-      - name: Set up Python
-        uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
-      - name: Install Playwright
+      - name: Create empty commit
         run: |
-          pip install playwright
-          playwright install --with-deps --only-shell chromium
-
-      - name: Visit app and wake if asleep
-        run: |
-          python - <<'EOF'
-          from playwright.sync_api import sync_playwright, TimeoutError
-
-          url = "https://jmrecruitment.streamlit.app/"
-
-          with sync_playwright() as p:
-              browser = p.chromium.launch()
-              page = browser.new_page()
-              page.goto(url, timeout=90000)
-              button = page.get_by_role("button", name="Yes, get this app back up!")
-
-              try:
-                  button.wait_for(timeout=20000)
-                  button.click()
-                  print("waking app")
-              except TimeoutError:
-                  print("no wake button")
-
-              app = page.frame_locator('iframe[title="streamlitApp"]')
-              app.locator('[data-testid="stApp"]').wait_for(timeout=300000)
-              page.wait_for_timeout(30000)
-              print("app loaded")
-              browser.close()
-          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "Keep Streamlit awake"
+          git push
