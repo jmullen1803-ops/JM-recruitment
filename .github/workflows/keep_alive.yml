@@ -1,4 +1,4 @@
-name: Keep Streamlit Apps Alive
+name: Keep JM Recruitment Alive
 
 on:
   schedule:
@@ -14,14 +14,14 @@ jobs:
 
     steps:
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Install Playwright
         run: |
           pip install playwright
-          playwright install --with-deps chromium
+          playwright install --with-deps --only-shell chromium
 
       - name: Visit app and wake if asleep
         run: |
